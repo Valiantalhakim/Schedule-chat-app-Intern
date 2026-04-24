@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "352550091610",
+    "firebase_url": "https://fir-app-3d6fd-default-rtdb.firebaseio.com",
+    "project_id": "fir-app-3d6fd",
+    "storage_bucket": "fir-app-3d6fd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352550091610:android:afcb3763f9c20edbc51163",
+        "android_client_info": {
+          "package_name": "com.example.firebaseapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFQr_0noGdoAM2UncQ9lBAHh1T1oCnfyI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352550091610:android:4638e41c7b252c0bc51163",
+        "android_client_info": {
+          "package_name": "com.example.project_intern_develab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFQr_0noGdoAM2UncQ9lBAHh1T1oCnfyI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
