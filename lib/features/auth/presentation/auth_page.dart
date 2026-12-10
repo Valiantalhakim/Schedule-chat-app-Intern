@@ -77,35 +77,37 @@ class _AuthPageState extends State<AuthPage> {
           backgroundColor: Colors.white,
           body: SafeArea(
             child: AuthLayout(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.authScale(AppSpacing.s24),
-                  vertical: context.authScale(AppSpacing.s16),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AuthPhoneSection(
-                      controller: _controller,
-                      onSendOtp: _sendOtp,
-                    ),
-                    SizedBox(height: context.authScale(AppSpacing.s80)),
-                    const Divider(
-                      color: Color(0xFFE5E7EF),
-                      thickness: 1,
-                      height: 1,
-                    ),
-                    SizedBox(height: context.authScale(AppSpacing.s64)),
-                    AuthOtpSection(
-                      controller: _controller,
-                      onChangePhone: _changePhone,
-                      onVerify: _verifyOtp,
-                    ),
-                    SizedBox(height: context.authScale(AppSpacing.s48)),
-                    const AuthConciergeTipCard(),
-                    SizedBox(height: context.authScale(AppSpacing.s128)),
-                    const AuthFooterText(),
-                  ],
+              child: Builder(
+                builder: (context) => SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.authScale(AppSpacing.s24),
+                    vertical: context.authScale(AppSpacing.s16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AuthPhoneSection(
+                        controller: _controller,
+                        onSendOtp: _sendOtp,
+                      ),
+                      SizedBox(height: context.authScale(AppSpacing.s80)),
+                      const Divider(
+                        color: Color(0xFFE5E7EF),
+                        thickness: 1,
+                        height: 1,
+                      ),
+                      SizedBox(height: context.authScale(AppSpacing.s64)),
+                      AuthOtpSection(
+                        controller: _controller,
+                        onChangePhone: _changePhone,
+                        onVerify: _verifyOtp,
+                      ),
+                      SizedBox(height: context.authScale(AppSpacing.s48)),
+                      const AuthConciergeTipCard(),
+                      SizedBox(height: context.authScale(AppSpacing.s128)),
+                      const AuthFooterText(),
+                    ],
+                  ),
                 ),
               ),
             ),

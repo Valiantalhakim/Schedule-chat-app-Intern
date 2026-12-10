@@ -43,7 +43,9 @@ class AppActionButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(label, style: resolvedTextStyle),
+              Flexible(
+                child: Text(label, style: resolvedTextStyle, textAlign: TextAlign.center),
+              ),
               if (icon != null) ...[
                 const SizedBox(width: 16),
                 icon!,

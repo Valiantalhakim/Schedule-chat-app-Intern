@@ -31,6 +31,18 @@
 
   <title>project_intern_develab</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html[data-embedded-demo],
+    html[data-embedded-demo] body {
+      overscroll-behavior-y: contain;
+    }
+  </style>
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.setAttribute("data-embedded-demo", "");
+    }
+  </script>
 </head>
 <body>
   <!--

@@ -74,7 +74,7 @@ class AuthOtpSection extends StatelessWidget {
           backgroundColor: AuthColors.darkButton,
           borderRadius: context.authScale(AppRadius.r26),
           height: context.authScale(100),
-          textStyle: AuthTextStyles.buttonText,
+          textStyle: context.authTextStyle(AuthTextStyles.buttonText),
         ),
         SizedBox(height: context.authScale(AppSpacing.s32)),
         Center(

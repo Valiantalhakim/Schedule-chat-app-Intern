@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AuthLayout extends StatelessWidget {
-  const AuthLayout({
-    super.key,
-    required this.child,
-  });
+  const AuthLayout({super.key, required this.child});
 
   final Widget child;
 
@@ -15,18 +12,15 @@ class AuthLayout extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final contentWidth = availableWidth < 320
-            ? 320.0
-            : (availableWidth > _contentWidth ? _contentWidth : availableWidth);
+        final contentWidth = availableWidth
+            .clamp(0.0, _contentWidth)
+            .toDouble();
         final scale = contentWidth / _contentWidth;
 
         return Center(
           child: SizedBox(
             width: contentWidth,
-            child: _AuthScaleScope(
-              scale: scale,
-              child: child,
-            ),
+            child: _AuthScaleScope(scale: scale, child: child),
           ),
         );
       },
@@ -35,16 +29,12 @@ class AuthLayout extends StatelessWidget {
 }
 
 class _AuthScaleScope extends InheritedWidget {
-  const _AuthScaleScope({
-    required this.scale,
-    required super.child,
-  });
+  const _AuthScaleScope({required this.scale, required super.child});
 
   final double scale;
 
   static double of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<_AuthScaleScope>();
+    final scope = context.dependOnInheritedWidgetOfExactType<_AuthScaleScope>();
 
     return scope?.scale ?? 1;
   }
@@ -57,4 +47,9 @@ class _AuthScaleScope extends InheritedWidget {
 
 extension AuthScaleX on BuildContext {
   double authScale(double value) => value * _AuthScaleScope.of(this);
+
+  TextStyle authTextStyle(TextStyle style) {
+    final factor = _AuthScaleScope.of(this).clamp(0.62, 1.0).toDouble();
+    return style.apply(fontSizeFactor: factor);
+  }
 }

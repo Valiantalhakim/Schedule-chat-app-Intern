@@ -25,20 +25,28 @@ class AuthPhoneSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Create your account', style: AuthTextStyles.title),
+        Text(
+          'Create your account',
+          style: context.authTextStyle(AuthTextStyles.title),
+        ),
         SizedBox(height: context.authScale(AppSpacing.s16)),
-        const Text(
-          "We'll send a one-time password to secure\nyour identity.",
-          style: AuthTextStyles.subtitle,
+        Text(
+          "We'll send a one-time password to secure your identity.",
+          style: context.authTextStyle(AuthTextStyles.subtitle),
         ),
         SizedBox(height: context.authScale(AppSpacing.s48)),
-        const Text('PHONE NUMBER', style: AuthTextStyles.sectionLabel),
+        Text(
+          'PHONE NUMBER',
+          style: context.authTextStyle(AuthTextStyles.sectionLabel),
+        ),
         SizedBox(height: context.authScale(AppSpacing.s16)),
         Container(
-          height: context.authScale(104),
+          height: context.authScale(104).clamp(44.0, 104.0).toDouble(),
           decoration: BoxDecoration(
             color: AuthColors.surface,
-            borderRadius: BorderRadius.circular(context.authScale(AppRadius.r28)),
+            borderRadius: BorderRadius.circular(
+              context.authScale(AppRadius.r28),
+            ),
           ),
           child: Row(
             children: [
@@ -76,7 +84,7 @@ class AuthPhoneSection extends StatelessWidget {
                   ),
                 ),
                 child: Container(
-                  width: context.authScale(152),
+                  width: context.authScale(152).clamp(74.0, 152.0).toDouble(),
                   decoration: const BoxDecoration(
                     border: Border(
                       right: BorderSide(color: AuthColors.divider),
@@ -91,8 +99,9 @@ class AuthPhoneSection extends StatelessWidget {
                         height: context.authScale(24),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius:
-                              BorderRadius.circular(context.authScale(AppRadius.r6)),
+                          borderRadius: BorderRadius.circular(
+                            context.authScale(AppRadius.r6),
+                          ),
                           boxShadow: const [
                             BoxShadow(
                               color: Color(0x14000000),
@@ -103,8 +112,9 @@ class AuthPhoneSection extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: ClipRRect(
-                          borderRadius:
-                              BorderRadius.circular(context.authScale(AppRadius.r6)),
+                          borderRadius: BorderRadius.circular(
+                            context.authScale(AppRadius.r6),
+                          ),
                           child: CountryFlag.fromCountryCode(
                             controller.selectedCountry.flagCode,
                             theme: ImageTheme(
@@ -117,7 +127,7 @@ class AuthPhoneSection extends StatelessWidget {
                       SizedBox(width: context.authScale(AppSpacing.s10)),
                       Text(
                         controller.selectedCountry.code,
-                        style: AuthTextStyles.phoneCode,
+                        style: context.authTextStyle(AuthTextStyles.phoneCode),
                       ),
                       SizedBox(width: context.authScale(AppSpacing.s6)),
                       Icon(
@@ -141,13 +151,13 @@ class AuthPhoneSection extends StatelessWidget {
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'[0-9-]')),
                     ],
-                    style: AuthTextStyles.phoneInput,
+                    style: context.authTextStyle(AuthTextStyles.phoneInput),
                     decoration: InputDecoration(
                       border: InputBorder.none,
-                      hintText: 'Input your number',
-                      hintStyle: AuthTextStyles.sectionLabel.copyWith(
-                        color: AuthColors.hint,
-                      ),
+                      hintText: 'Phone number',
+                      hintStyle: context
+                          .authTextStyle(AuthTextStyles.sectionLabel)
+                          .copyWith(color: AuthColors.hint),
                     ),
                     onChanged: controller.onPhoneChanged,
                   ),
@@ -164,7 +174,7 @@ class AuthPhoneSection extends StatelessWidget {
           borderRadius: context.authScale(AppRadius.r26),
           height: context.authScale(97),
           shadowColor: const Color(0x33075EC8),
-          textStyle: AuthTextStyles.buttonText,
+          textStyle: context.authTextStyle(AuthTextStyles.buttonText),
           icon: Icon(
             Icons.arrow_forward_rounded,
             color: Colors.white,
